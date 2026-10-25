@@ -1,0 +1,31 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"0.845038",
+   "Default View_TopLeft":"32,-725",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.7.1 2023-07-26 3bc4126617 VDI=43 GEI=38 GUI=JA:21.0
+#  -string -flagsOSRD
+preplace inst zynq_ultra_ps_e_0 -pg 1 -lvl 1 -x 360 -y -230 -defaultsOSRD
+preplace inst axi_gpio_0 -pg 1 -lvl 1 -x 360 -y -420 -defaultsOSRD
+preplace inst axi_gpio_1 -pg 1 -lvl 1 -x 360 -y -570 -defaultsOSRD
+preplace inst ps8_0_axi_periph -pg 1 -lvl 3 -x 1180 -y -180 -defaultsOSRD
+preplace inst rst_ps8_0_99M -pg 1 -lvl 2 -x 840 -y -150 -defaultsOSRD
+preplace inst colour_logic_0 -pg 1 -lvl 2 -x 840 -y -500 -defaultsOSRD
+preplace netloc zynq_ultra_ps_e_0_pl_clk0 1 0 3 60 -130 650 -50 1040
+preplace netloc zynq_ultra_ps_e_0_pl_resetn0 1 1 1 660 -230n
+preplace netloc rst_ps8_0_99M_peripheral_aresetn 1 0 3 70 -330 NJ -330 1020
+preplace netloc axi_gpio_1_gpio_io_o 1 1 1 660 -560n
+preplace netloc colour_logic_0_colour 1 1 2 N -410 1010
+preplace netloc zynq_ultra_ps_e_0_M_AXI_HPM0_FPD 1 1 2 NJ -270 1010
+preplace netloc ps8_0_axi_periph_M00_AXI 1 0 4 40 0 NJ 0 NJ 0 1330
+preplace netloc ps8_0_axi_periph_M01_AXI 1 0 4 50 -10 NJ -10 NJ -10 1320
+preplace netloc zynq_ultra_ps_e_0_M_AXI_HPM1_FPD 1 1 2 NJ -250 1030
+levelinfo -pg 1 0 360 840 1180 1350
+pagesize -pg 1 -db -bbox -sgen 0 -660 1410 190
+"
+}
+{
+   "da_axi4_cnt":"3",
+   "da_board_cnt":"2",
+   "da_zynq_ultra_ps_e_cnt":"1"
+}
