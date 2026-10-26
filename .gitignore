@@ -1,9 +1,11 @@
-/project.cache/
-/project.gen/
-/project.hw/
-/project.ip_user_files/
-/project.runs/
-/project.sim/
+*.cache/
+*.gen/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
 *.wcfg
 Thumbs.db
 
+*.jou
+*.log
