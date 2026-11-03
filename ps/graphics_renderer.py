@@ -10,14 +10,16 @@ DATA_REG_OFFSET = 0x0
 # Configuration (can change as needed).
 # Ensure that BUF_SIZE matches the packet size used by the AXI4-Stream.
 BUF_SIZE = 100
-CLAP_THRESHOLD = 9e8
+CLAP_THRESHOLD = 5e7
 
 class State(Enum):
     IDLE = 1
     PLAYBACK = 2
 
 def mean_square(sample):
-    return np.mean((sample >> UNUSED_WIDTH).astype(np.int64, casting='safe') ** 2)
+    sample = (sample >> UNUSED_WIDTH).astype(np.int64, casting='safe')
+    sample = sample - np.mean(sample) # Remove DC offset.
+    return np.mean(sample ** 2)
 
 ol = Overlay("graphics_renderer.bit")
 dma = ol.audio_dma
