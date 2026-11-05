@@ -1,0 +1,31 @@
+from pynq import Overlay
+from enum import Enum
+from time import time
+
+from .audio import Audio
+
+class State(Enum):
+    IDLE = 1
+    PLAYBACK = 2
+
+ol = Overlay("graphics_renderer.bit")
+audio = Audio(ol)
+state = State.IDLE
+
+print("Starting while loop...")
+while True:
+    if state == State.IDLE:
+        audio.load_packet()
+        if audio.has_clap():
+            state = State.PLAYBACK
+            playback_start = time()
+            print("Starting playback...")
+    elif state == State.PLAYBACK:
+        if time() - playback_start >= 3:
+            state = State.IDLE
+            
+            # Todo: render pixels.
+            
+            audio.clear_fifo()
+            print("Playback end.")
+
