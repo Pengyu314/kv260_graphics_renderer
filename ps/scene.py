@@ -54,7 +54,7 @@ class Screen:
     def ps_raster(self):
         for i in range(Screen.H):
             for j in range(Screen.W):
-                if self.in_triangle((i >> 5) * (Screen.W >> 5) + (j >> 5), i & 0x1F, j & 0x1F):
+                if self.in_triangle((i >> 5) * (Screen.W >> 5) + (j >> 5), j & 0x1F, i & 0x1F):
                     self.frame[i, j] = [255, 0, 0]
                 else:
                     self.frame[i, j] = [0, 0, 0]
