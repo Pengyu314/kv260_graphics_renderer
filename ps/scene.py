@@ -1,9 +1,11 @@
 import numpy as np
 
 class Scene:
+    DURATION = 240
     NUM_TRI = 1020
     TRI_R = 14
     THETA = np.pi / 22.5 # Rotation per step, in radians.
+    SPR = round(2 * np.pi / THETA) # Steps per 360 degree revolution.
     ROTATION_MAP = np.array([
             [np.cos(THETA), -np.sin(THETA)],
             [np.sin(THETA), np.cos(THETA)]
@@ -12,14 +14,21 @@ class Scene:
     def __init__(self, ol):
         self.screen = Screen(ol)
         self.triangles = np.zeros((Scene.NUM_TRI, 2, 3), dtype=np.float32)
-        ang = 2 * np.pi / 3
-        self.triangles[:] = np.array([
-            [1, np.cos(ang), np.cos(2 * ang)],
-            [0, np.sin(ang), np.sin(2 * ang)]
-        ]) * Scene.TRI_R
-
-    def rotate(self):
-        np.matmul(Scene.ROTATION_MAP, self.triangles, out=self.triangles)
+    
+    def play(self):
+        i = 0
+        while i < Scene.DURATION:
+            if i % Scene.SPR == 0:
+                ang = 2 * np.pi / 3
+                self.triangles[:] = np.array([
+                    [1, np.cos(ang), np.cos(2 * ang)],
+                    [0, np.sin(ang), np.sin(2 * ang)]
+                ]) * Scene.TRI_R 
+            else:
+                np.matmul(Scene.ROTATION_MAP, self.triangles, out=self.triangles)
+            
+            self.render()
+            i = i + 1
     
     def render(self):
         self.screen.render_scene(self.triangles)
@@ -35,7 +44,6 @@ class Screen:
     def __init__(self, ol):
         self.bram_ctrl = ol.tri_bram_axi
         self.frame = np.zeros((Screen.H, Screen.W, 3), dtype=np.uint8)
-        self.indices = 1
 
     def render_scene(self, triangles):
         hw = Screen.CELL_W / 2
@@ -59,19 +67,15 @@ class Screen:
                 else:
                     self.frame[i, j] = [0, 0, 0]
     
-    def save(self):
-        np.save("snapshot.npy", self.frame)
-        print("Snapshot success!")
-
     def in_triangle(self, i, px, py):
         tri = self.triangles[i]
         edges = [(0, 1), (1, 2), (2, 0)]
-        max_s = 27
-        left_ss = max_s - Screen.PACK_MASK
+        max_s, left_ss = 27, 27 - Screen.PACK_MASK
+        mask = 0xFFFFFFFF
         crosses = [
             self.edge(
-                (0xFFFFFFFF & (tri << left_ss[0][va])) >> max_s, (0xFFFFFFFF & (tri << left_ss[0][vb])) >> max_s,
-                (0xFFFFFFFF & (tri << left_ss[1][va])) >> max_s, (0xFFFFFFFF & (tri << left_ss[1][vb])) >> max_s,
+                (mask & (tri << left_ss[0][va])) >> max_s, (mask & (tri << left_ss[0][vb])) >> max_s,
+                (mask & (tri << left_ss[1][va])) >> max_s, (mask & (tri << left_ss[1][vb])) >> max_s,
                 px, py
             ) for va, vb in edges
         ]
@@ -80,4 +84,8 @@ class Screen:
     
     def edge(self, x0, x1, y0, y1, px, py):
         return (px - x0) * (y1 - y0) - (py - y0) * (x1 - x0)
- 
+        
+    def save(self):
+        np.save("snapshot.npy", self.frame)
+        print("Snapshot success!")
+
