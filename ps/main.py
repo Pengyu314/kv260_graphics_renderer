@@ -1,8 +1,9 @@
 from pynq import Overlay
 from enum import Enum
-from time import time
+from time import time, perf_counter_ns
 
 from .audio import Audio
+from .scene import Scene
 
 class State(Enum):
     IDLE = 1
@@ -10,6 +11,7 @@ class State(Enum):
 
 ol = Overlay("graphics_renderer.bit")
 audio = Audio(ol)
+scene = Scene(ol)
 state = State.IDLE
 
 print("Starting while loop...")
@@ -24,8 +26,9 @@ while True:
         if time() - playback_start >= 3:
             state = State.IDLE
             
-            # Todo: render pixels.
-            
+            start = perf_counter_ns() 
+            scene.render()
+            print(f"Rendering took {perf_counter_ns() - start} ns.")
             audio.clear_fifo()
             print("Playback end.")
 
