@@ -52,11 +52,11 @@ begin
         axis_tready <= '1';
         wait until falling_edge(i2s_lrcl);
         for i in INFO_WIDTH - 1 downto 0 loop
-            wait until rising_edge(i2s_bclk);
+            wait until falling_edge(i2s_bclk);
             i2s_dout <= PACKET(i);
         end loop;
         for i in PAD_WIDTH - 1 downto 0 loop
-            wait until rising_edge(i2s_bclk);
+            wait until falling_edge(i2s_bclk);
             i2s_dout <= '0';
         end loop;
         for i in UNDEFINED_WIDTH - 1 downto 0 loop
@@ -67,7 +67,7 @@ begin
         for j in 0 to 100 loop
             wait until falling_edge(i2s_lrcl);
             for i in INFO_WIDTH - 1 downto 0 loop
-                wait until rising_edge(i2s_bclk);
+                wait until falling_edge(i2s_bclk);
                 if j = 10 then
                     i2s_dout <= PACKET2(i);
                 else
@@ -75,7 +75,7 @@ begin
                 end if;
             end loop;
             for i in PAD_WIDTH - 1 downto 0 loop
-                wait until rising_edge(i2s_bclk);
+                wait until falling_edge(i2s_bclk);
                 i2s_dout <= '0';
             end loop;
             for i in UNDEFINED_WIDTH - 1 downto 0 loop

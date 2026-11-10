@@ -23,7 +23,7 @@ entity i2s_master is
 end i2s_master;
 
 architecture Behavioral of i2s_master is
-    constant PCM_LIMIT: unsigned(4 downto 0) := "10011";
+    constant PCM_LIMIT: unsigned(4 downto 0) := to_unsigned(24, 5);
     signal bclk_div: unsigned(6 downto 0) := "0000000";
     signal lrcl_div: unsigned(4 downto 0) := "00000";
 begin
@@ -53,7 +53,7 @@ begin
     
     -- Control logic for fifo_w_stb and fifo_din.
     process (i2s_bclk) begin
-        if falling_edge(i2s_bclk) then  
+        if rising_edge(i2s_bclk) then
             if lrcl_div = "00000" then
                 fifo_din <= (others => '0');
             elsif i2s_lrcl = '0' then
