@@ -4,7 +4,7 @@
 <!-- Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.                   -->
 <!-- Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.   -->
 
-<Project Product="Vivado" Version="7" Minor="67" Path="C:/Users/Aaryan/COMP3601/assignment/comp3601_project/project.xpr">
+<Project Product="Vivado" Version="7" Minor="67" Path="C:/Users/liamz/Desktop/SKOOL/COMP3601/comp3601_project/project.xpr">
   <DefaultLaunch Dir="$PRUNDIR"/>
   <Configuration>
     <Option Name="Id" Val="061083a1540f40bba99a41e2484acded"/>
