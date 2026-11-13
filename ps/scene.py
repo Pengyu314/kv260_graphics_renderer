@@ -1,4 +1,5 @@
 import numpy as np
+from renderer_switch import render_frame
 
 class Scene:
     DURATION = 240
@@ -11,24 +12,21 @@ class Scene:
             [np.sin(THETA), np.cos(THETA)]
     ], dtype=np.float32)
     
-    def __init__(self, ol):
-        self.screen = Screen(ol)
-        self.triangles = np.zeros((Scene.NUM_TRI, 2, 3), dtype=np.float32)
-    
+    def __init__(self, ol, rasteriser="c"):
+        self.screen = Screen(ol) 
+        self.triangles = np.zeros((Scene.NUM_TRI,2,3), dtype=np.float32)
+        self.rasteriser = rasteriser 
+        
     def play(self):
-        i = 0
-        while i < Scene.DURATION:
-            if i % Scene.SPR == 0:
-                ang = 2 * np.pi / 3
-                self.triangles[:] = np.array([
-                    [1, np.cos(ang), np.cos(2 * ang)],
-                    [0, np.sin(ang), np.sin(2 * ang)]
-                ]) * Scene.TRI_R 
-            else:
-                np.matmul(Scene.ROTATION_MAP, self.triangles, out=self.triangles)
-            
-            self.render()
-            i = i + 1
+        for i in range(Scene.DURATION):
+            frame = render_frame(
+                i,
+                rasteriser=self.rasteriser,
+                bram_ctrl=self.screen.bram_ctrl
+            )
+            if self.rasteriser =="c":
+                self.screen.frame =frame
+
     
     def render(self):
         self.screen.render_scene(self.triangles)

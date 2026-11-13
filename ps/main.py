@@ -5,7 +5,7 @@ from .scene import Scene
 
 ol = Overlay("graphics_renderer.bit")
 audio = Audio(ol)
-scene = Scene(ol)
+scene = Scene(ol, rasteriser="c")
 
 print("Starting while loop...")
 while True:
