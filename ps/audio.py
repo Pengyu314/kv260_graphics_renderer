@@ -11,25 +11,52 @@ class Audio:
     CLAP_MIN_HIGH_FREQUENCY_RATIO = 0.30
     CLAP_MIN_FLATNESS = 0.10
     # Ensure that BUF_SIZE matches the packet size used by the AXI4-Stream.
-    BUF_SIZE = 100
+    BUF_SIZE = 512
+    ANALYSIS_SIZE = 512
+    ANALYSIS_STEP = 256
 
     def __init__(self, ol):
         self.dma_rc = ol.audio_dma.recvchannel
         self.fifo_flush = ol.fifo_flush_gpio
         self.buf = allocate(shape=(Audio.BUF_SIZE,), dtype=np.int32)
+        self.history = None
     
     # Load a packet of audio samples from PL.
     def load_packet(self):
         self.dma_rc.transfer(self.buf)
         self.dma_rc.wait()
+        samples = self.samples()
+        if self.history is None:
+            self.history = samples
+        else:
+            self.history = np.concatenate(
+                (self.history[-Audio.ANALYSIS_STEP:], samples)
+            )
     
     # Clear the FIFO of stale samples.
     def clear_fifo(self):
         self.fifo_flush.write(DATA_REG_OFFSET, 0x1)
         self.fifo_flush.write(DATA_REG_OFFSET, 0x0)
+        self.history = None
     
     def has_clap(self):
-        sample = self.samples()
+        if self.history is None:
+            return False
+
+        if self.history.size < Audio.ANALYSIS_SIZE:
+            return False
+
+        windows = (
+            (self.history[-Audio.ANALYSIS_SIZE:],)
+            if self.history.size == Audio.ANALYSIS_SIZE
+            else (
+                self.history[:Audio.ANALYSIS_SIZE],
+                self.history[Audio.ANALYSIS_STEP:],
+            )
+        )
+        return any(self.is_clap_window(sample) for sample in windows)
+
+    def is_clap_window(self, sample):
         if self.mean_square(sample) < Audio.CLAP_THRESHOLD:
             return False
 
