@@ -8,15 +8,15 @@
     "gen_directory": "../../../../../../project.gen/sources_1/bd/graphics_renderer/ip/graphics_renderer_audio_pipeline_0_3",
     "parameters": {
       "component_parameters": {
-        "PACKET_SIZE": [ { "value": "100", "resolve_type": "user", "format": "long", "usage": "all" } ],
-        "BCLK_DIV_MAX": [ { "value": "96", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "PACKET_SIZE": [ { "value": "512", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "BCLK_DIV_MAX": [ { "value": "24", "resolve_type": "user", "format": "long", "usage": "all" } ],
         "DATA_WIDTH": [ { "value": "32", "resolve_type": "user", "format": "long", "usage": "all" } ],
         "FIFO_DEPTH": [ { "value": "12", "resolve_type": "user", "format": "long", "usage": "all" } ],
         "Component_Name": [ { "value": "graphics_renderer_audio_pipeline_0_3", "resolve_type": "user", "usage": "all" } ]
       },
       "model_parameters": {
-        "PACKET_SIZE": [ { "value": "100", "resolve_type": "generated", "format": "long", "usage": "all" } ],
-        "BCLK_DIV_MAX": [ { "value": "96", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "PACKET_SIZE": [ { "value": "512", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "BCLK_DIV_MAX": [ { "value": "24", "resolve_type": "generated", "format": "long", "usage": "all" } ],
         "DATA_WIDTH": [ { "value": "32", "resolve_type": "generated", "format": "long", "usage": "all" } ],
         "FIFO_DEPTH": [ { "value": "12", "resolve_type": "generated", "format": "long", "usage": "all" } ]
       },

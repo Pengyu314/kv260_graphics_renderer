@@ -1,25 +1,41 @@
 from pynq import allocate
 import numpy as np
 
-from .constants import DATA_REG_OFFSET
+from constants import DATA_REG_OFFSET
 
 class Audio:
     UNUSED_WIDTH = 14
-    CLAP_THRESHOLD = 5e8
-    SAMPLE_RATE = 48_827.6
-    CLAP_MIN_CENTROID = 2_500.0
-    CLAP_MIN_HIGH_FREQUENCY_RATIO = 0.30
-    CLAP_MIN_FLATNESS = 0.10
+    FULL_SCALE = (1 << 17) - 1
+    PL_CLOCK_HZ = 150_000_000
+    # Keep this aligned with audio_pipeline.BCLK_DIV_MAX in the bitstream.
+    BCLK_DIV_MAX = 24
+    BCLK_TOGGLE_DIVISOR = 2
+    LRCL_TOGGLE_DIVISOR = 32
+    LRCL_TOGGLES_PER_SAMPLE = 2
+    CLAP_THRESHOLD = 5e7
+    CLAP_MIN_CENTROID = 2_000.0
+    CLAP_MIN_HIGH_FREQUENCY_RATIO = 0.15
+    CLAP_MIN_FLATNESS = 0.03
     # Ensure that BUF_SIZE matches the packet size used by the AXI4-Stream.
     BUF_SIZE = 512
     ANALYSIS_SIZE = 512
     ANALYSIS_STEP = 256
 
-    def __init__(self, ol):
+    def __init__(self, ol, pl_clock_hz=PL_CLOCK_HZ):
+        if not np.isfinite(pl_clock_hz) or pl_clock_hz <= 0:
+            raise ValueError("pl_clock_hz must be a positive finite number")
+
         self.dma_rc = ol.audio_dma.recvchannel
         self.fifo_flush = ol.fifo_flush_gpio
         self.buf = allocate(shape=(Audio.BUF_SIZE,), dtype=np.int32)
         self.history = None
+        self.pl_clock_hz = float(pl_clock_hz)
+        self.sample_rate_hz = self.pl_clock_hz / (
+            Audio.BCLK_DIV_MAX
+            * Audio.BCLK_TOGGLE_DIVISOR
+            * Audio.LRCL_TOGGLE_DIVISOR
+            * Audio.LRCL_TOGGLES_PER_SAMPLE
+        )
     
     # Load a packet of audio samples from PL.
     def load_packet(self):
@@ -102,6 +118,6 @@ class Audio:
         power = np.abs(spectrum) ** 2
         frequencies = np.fft.rfftfreq(
             sample.size,
-            d=1.0 / Audio.SAMPLE_RATE,
+            d=1.0 / self.sample_rate_hz,
         )
         return frequencies, power

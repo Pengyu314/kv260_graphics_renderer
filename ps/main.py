@@ -1,7 +1,7 @@
 from pynq import Overlay
 
-from .audio import Audio
-from .scene import Scene
+from audio import Audio
+from scene import Scene
 
 ol = Overlay("graphics_renderer.bit")
 audio = Audio(ol)

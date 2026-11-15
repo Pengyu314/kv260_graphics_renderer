@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
-<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Tue Nov 10 17:48:49 2026" VIVADOVERSION="2024.1">
+<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Mon Nov 16 04:22:21 2026" VIVADOVERSION="2024.1">
 
   <SYSTEMINFO ARCH="zynquplus" BOARD="xilinx.com:kv260_som:part0:1.4" DEVICE="xck26" NAME="graphics_renderer" PACKAGE="sfvc784" SPEEDGRADE="-2LV"/>
 
@@ -1242,10 +1242,10 @@
     <MODULE COREREVISION="1" FULLNAME="/audio_pipeline_0" HWVERSION="1.0" INSTANCE="audio_pipeline_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="audio_pipeline" VLNV="xilinx.com:module_ref:audio_pipeline:1.0">
       <DOCUMENTS/>
       <PARAMETERS>
-        <PARAMETER NAME="BCLK_DIV_MAX" VALUE="16"/>
+        <PARAMETER NAME="BCLK_DIV_MAX" VALUE="24"/>
         <PARAMETER NAME="DATA_WIDTH" VALUE="32"/>
         <PARAMETER NAME="FIFO_DEPTH" VALUE="12"/>
-        <PARAMETER NAME="PACKET_SIZE" VALUE="100"/>
+        <PARAMETER NAME="PACKET_SIZE" VALUE="512"/>
         <PARAMETER NAME="Component_Name" VALUE="graphics_renderer_audio_pipeline_0_3"/>
         <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
       </PARAMETERS>
@@ -3482,6 +3482,225 @@
         </BUSINTERFACE>
       </BUSINTERFACES>
     </MODULE>
+    <MODULE BD="graphics_renderer_debug_bridge_0_0" BDTYPE="SBD" COREREVISION="12" DRIVERMODE="CORE" FULLNAME="/debug_bridge_0" HWVERSION="3.0" INSTANCE="debug_bridge_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="debug_bridge" SIM_BD="graphics_renderer_debug_bridge_0_0" VLNV="xilinx.com:ip:debug_bridge:3.0">
+      <DOCUMENTS>
+        <DOCUMENT SOURCE="http://www.xilinx.com/cgi-bin/docs/ipdoc?c=debug_bridge;v=v3_0;d=pg245-debug-bridge.pdf"/>
+      </DOCUMENTS>
+      <ADDRESSBLOCKS>
+        <ADDRESSBLOCK ACCESS="" INTERFACE="S_AXI" NAME="Reg0" RANGE="0x00010000" USAGE="register"/>
+      </ADDRESSBLOCKS>
+      <PARAMETERS>
+        <PARAMETER NAME="C_BSCAN_MUX" VALUE="1"/>
+        <PARAMETER NAME="C_BUILD_REVISION" VALUE="0"/>
+        <PARAMETER NAME="C_CHIP_ID" VALUE="0"/>
+        <PARAMETER NAME="C_CLK_INPUT_FREQ_HZ" VALUE="300000000"/>
+        <PARAMETER NAME="C_CORE_MAJOR_VER" VALUE="1"/>
+        <PARAMETER NAME="C_CORE_MINOR_ALPHA_VER" VALUE="97"/>
+        <PARAMETER NAME="C_CORE_MINOR_VER" VALUE="0"/>
+        <PARAMETER NAME="C_CORE_TYPE" VALUE="1"/>
+        <PARAMETER NAME="C_DCLK_HAS_RESET" VALUE="0"/>
+        <PARAMETER NAME="C_DEBUG_MODE" VALUE="2"/>
+        <PARAMETER NAME="C_DESIGN_TYPE" VALUE="0"/>
+        <PARAMETER NAME="C_DEVICE_FAMILY" VALUE="0"/>
+        <PARAMETER NAME="C_ENABLE_CLK_DIVIDER" VALUE="false"/>
+        <PARAMETER NAME="C_EN_BSCANID_VEC" VALUE="false"/>
+        <PARAMETER NAME="C_EN_INT_SIM" VALUE="1"/>
+        <PARAMETER NAME="C_EN_PASSTHROUGH" VALUE="0"/>
+        <PARAMETER NAME="C_FIFO_STYLE" VALUE="SUBCORE"/>
+        <PARAMETER NAME="C_IR_ID_INSTR" VALUE="0"/>
+        <PARAMETER NAME="C_IR_USER1_INSTR" VALUE="0"/>
+        <PARAMETER NAME="C_IR_WIDTH" VALUE="0"/>
+        <PARAMETER NAME="C_MAJOR_VERSION" VALUE="14"/>
+        <PARAMETER NAME="C_MASTER_INTF_TYPE" VALUE="1"/>
+        <PARAMETER NAME="C_MINOR_VERSION" VALUE="1"/>
+        <PARAMETER NAME="C_NUM_BS_MASTER" VALUE="0"/>
+        <PARAMETER NAME="C_PCIE_EXT_CFG_BASE_ADDR" VALUE="0x400"/>
+        <PARAMETER NAME="C_PCIE_EXT_CFG_NEXT_PTR" VALUE="0x000"/>
+        <PARAMETER NAME="C_PCIE_EXT_CFG_VSEC_ID" VALUE="0x0008"/>
+        <PARAMETER NAME="C_PCIE_EXT_CFG_VSEC_LENGTH" VALUE="0x020"/>
+        <PARAMETER NAME="C_PCIE_EXT_CFG_VSEC_REV_ID" VALUE="0x0"/>
+        <PARAMETER NAME="C_S_AXI_ADDR_WIDTH" VALUE="5"/>
+        <PARAMETER NAME="C_S_AXI_DATA_WIDTH" VALUE="32"/>
+        <PARAMETER NAME="C_TCK_CLOCK_RATIO" VALUE="8"/>
+        <PARAMETER NAME="C_TWO_PRIM_MODE" VALUE="false"/>
+        <PARAMETER NAME="C_USER_SCAN_CHAIN" VALUE="1"/>
+        <PARAMETER NAME="C_USE_BUFR" VALUE="0"/>
+        <PARAMETER NAME="C_USE_EXT_BSCAN" VALUE="true"/>
+        <PARAMETER NAME="C_USE_SOFTBSCAN" VALUE="1"/>
+        <PARAMETER NAME="C_USE_STARTUP_CLK" VALUE="false"/>
+        <PARAMETER NAME="C_XSDB_NUM_SLAVES" VALUE="0"/>
+        <PARAMETER NAME="C_XVC_HW_ID" VALUE="0x0001"/>
+        <PARAMETER NAME="C_XVC_SW_ID" VALUE="0x0001"/>
+        <PARAMETER NAME="Component_Name" VALUE="graphics_renderer_debug_bridge_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+        <PARAMETER NAME="C_BASEADDR" VALUE="0xA0050000"/>
+        <PARAMETER NAME="C_HIGHADDR" VALUE="0xA005FFFF"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" LEFT="4" NAME="S_AXI_araddr" RIGHT="0" SIGIS="undef" SIGNAME="debug_bridge_0_S_AXI_araddr">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ps8_0_axi_periph" PORT="M05_AXI_araddr"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="2" NAME="S_AXI_arprot" RIGHT="0" SIGIS="undef" SIGNAME="debug_bridge_0_S_AXI_arprot">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ps8_0_axi_periph" PORT="M05_AXI_arprot"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="S_AXI_arready" SIGIS="undef" SIGNAME="debug_bridge_0_S_AXI_arready">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ps8_0_axi_periph" PORT="M05_AXI_arready"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="S_AXI_arvalid" SIGIS="undef" SIGNAME="debug_bridge_0_S_AXI_arvalid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ps8_0_axi_periph" PORT="M05_AXI_arvalid"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="4" NAME="S_AXI_awaddr" RIGHT="0" SIGIS="undef" SIGNAME="debug_bridge_0_S_AXI_awaddr">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ps8_0_axi_periph" PORT="M05_AXI_awaddr"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="2" NAME="S_AXI_awprot" RIGHT="0" SIGIS="undef" SIGNAME="debug_bridge_0_S_AXI_awprot">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ps8_0_axi_periph" PORT="M05_AXI_awprot"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="S_AXI_awready" SIGIS="undef" SIGNAME="debug_bridge_0_S_AXI_awready">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ps8_0_axi_periph" PORT="M05_AXI_awready"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="S_AXI_awvalid" SIGIS="undef" SIGNAME="debug_bridge_0_S_AXI_awvalid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ps8_0_axi_periph" PORT="M05_AXI_awvalid"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="S_AXI_bready" SIGIS="undef" SIGNAME="debug_bridge_0_S_AXI_bready">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ps8_0_axi_periph" PORT="M05_AXI_bready"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="1" NAME="S_AXI_bresp" RIGHT="0" SIGIS="undef" SIGNAME="debug_bridge_0_S_AXI_bresp">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ps8_0_axi_periph" PORT="M05_AXI_bresp"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="S_AXI_bvalid" SIGIS="undef" SIGNAME="debug_bridge_0_S_AXI_bvalid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ps8_0_axi_periph" PORT="M05_AXI_bvalid"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="S_AXI_rdata" RIGHT="0" SIGIS="undef" SIGNAME="debug_bridge_0_S_AXI_rdata">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ps8_0_axi_periph" PORT="M05_AXI_rdata"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="S_AXI_rready" SIGIS="undef" SIGNAME="debug_bridge_0_S_AXI_rready">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ps8_0_axi_periph" PORT="M05_AXI_rready"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="1" NAME="S_AXI_rresp" RIGHT="0" SIGIS="undef" SIGNAME="debug_bridge_0_S_AXI_rresp">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ps8_0_axi_periph" PORT="M05_AXI_rresp"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="S_AXI_rvalid" SIGIS="undef" SIGNAME="debug_bridge_0_S_AXI_rvalid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ps8_0_axi_periph" PORT="M05_AXI_rvalid"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="S_AXI_wdata" RIGHT="0" SIGIS="undef" SIGNAME="debug_bridge_0_S_AXI_wdata">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ps8_0_axi_periph" PORT="M05_AXI_wdata"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="S_AXI_wready" SIGIS="undef" SIGNAME="debug_bridge_0_S_AXI_wready">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ps8_0_axi_periph" PORT="M05_AXI_wready"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="3" NAME="S_AXI_wstrb" RIGHT="0" SIGIS="undef" SIGNAME="debug_bridge_0_S_AXI_wstrb">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ps8_0_axi_periph" PORT="M05_AXI_wstrb"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="S_AXI_wvalid" SIGIS="undef" SIGNAME="debug_bridge_0_S_AXI_wvalid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ps8_0_axi_periph" PORT="M05_AXI_wvalid"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT CLKFREQUENCY="99999001" DIR="I" NAME="s_axi_aclk" SIGIS="clk" SIGNAME="zynq_ultra_ps_e_0_pl_clk0">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="zynq_ultra_ps_e_0" PORT="pl_clk0"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="s_axi_aresetn" POLARITY="ACTIVE_LOW" SIGIS="rst" SIGNAME="rst_ps8_0_99M_peripheral_aresetn">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="rst_ps8_0_99M" PORT="peripheral_aresetn"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES>
+        <BUSINTERFACE BUSNAME="ps8_0_axi_periph_M05_AXI" DATAWIDTH="32" NAME="S_AXI" TYPE="SLAVE" VLNV="xilinx.com:interface:aximm:1.0">
+          <PARAMETER NAME="ADDR_WIDTH" VALUE="16"/>
+          <PARAMETER NAME="ARUSER_WIDTH" VALUE="0"/>
+          <PARAMETER NAME="ASSOCIATED_BUSIF" VALUE="S_AXI"/>
+          <PARAMETER NAME="AWUSER_WIDTH" VALUE="0"/>
+          <PARAMETER NAME="BUSER_WIDTH" VALUE="0"/>
+          <PARAMETER NAME="CLK_DOMAIN" VALUE="graphics_renderer_zynq_ultra_ps_e_0_1_pl_clk0"/>
+          <PARAMETER NAME="DATA_WIDTH" VALUE="32"/>
+          <PARAMETER NAME="FREQ_HZ" VALUE="99999001"/>
+          <PARAMETER NAME="HAS_BRESP" VALUE="1"/>
+          <PARAMETER NAME="HAS_BURST" VALUE="0"/>
+          <PARAMETER NAME="HAS_CACHE" VALUE="0"/>
+          <PARAMETER NAME="HAS_LOCK" VALUE="0"/>
+          <PARAMETER NAME="HAS_PROT" VALUE="1"/>
+          <PARAMETER NAME="HAS_QOS" VALUE="0"/>
+          <PARAMETER NAME="HAS_REGION" VALUE="0"/>
+          <PARAMETER NAME="HAS_RRESP" VALUE="1"/>
+          <PARAMETER NAME="HAS_WSTRB" VALUE="1"/>
+          <PARAMETER NAME="ID_WIDTH" VALUE="0"/>
+          <PARAMETER NAME="INSERT_VIP" VALUE="0"/>
+          <PARAMETER NAME="MAX_BURST_LENGTH" VALUE="1"/>
+          <PARAMETER NAME="NUM_READ_OUTSTANDING" VALUE="1"/>
+          <PARAMETER NAME="NUM_READ_THREADS" VALUE="1"/>
+          <PARAMETER NAME="NUM_WRITE_OUTSTANDING" VALUE="1"/>
+          <PARAMETER NAME="NUM_WRITE_THREADS" VALUE="1"/>
+          <PARAMETER NAME="PHASE" VALUE="0.0"/>
+          <PARAMETER NAME="PROTOCOL" VALUE="AXI4LITE"/>
+          <PARAMETER NAME="READ_WRITE_MODE" VALUE="READ_WRITE"/>
+          <PARAMETER NAME="RUSER_BITS_PER_BYTE" VALUE="0"/>
+          <PARAMETER NAME="RUSER_WIDTH" VALUE="0"/>
+          <PARAMETER NAME="SUPPORTS_NARROW_BURST" VALUE="0"/>
+          <PARAMETER NAME="WUSER_BITS_PER_BYTE" VALUE="0"/>
+          <PARAMETER NAME="WUSER_WIDTH" VALUE="0"/>
+          <PORTMAPS>
+            <PORTMAP LOGICAL="ARADDR" PHYSICAL="S_AXI_araddr"/>
+            <PORTMAP LOGICAL="ARPROT" PHYSICAL="S_AXI_arprot"/>
+            <PORTMAP LOGICAL="ARREADY" PHYSICAL="S_AXI_arready"/>
+            <PORTMAP LOGICAL="ARVALID" PHYSICAL="S_AXI_arvalid"/>
+            <PORTMAP LOGICAL="AWADDR" PHYSICAL="S_AXI_awaddr"/>
+            <PORTMAP LOGICAL="AWPROT" PHYSICAL="S_AXI_awprot"/>
+            <PORTMAP LOGICAL="AWREADY" PHYSICAL="S_AXI_awready"/>
+            <PORTMAP LOGICAL="AWVALID" PHYSICAL="S_AXI_awvalid"/>
+            <PORTMAP LOGICAL="BREADY" PHYSICAL="S_AXI_bready"/>
+            <PORTMAP LOGICAL="BRESP" PHYSICAL="S_AXI_bresp"/>
+            <PORTMAP LOGICAL="BVALID" PHYSICAL="S_AXI_bvalid"/>
+            <PORTMAP LOGICAL="RDATA" PHYSICAL="S_AXI_rdata"/>
+            <PORTMAP LOGICAL="RREADY" PHYSICAL="S_AXI_rready"/>
+            <PORTMAP LOGICAL="RRESP" PHYSICAL="S_AXI_rresp"/>
+            <PORTMAP LOGICAL="RVALID" PHYSICAL="S_AXI_rvalid"/>
+            <PORTMAP LOGICAL="WDATA" PHYSICAL="S_AXI_wdata"/>
+            <PORTMAP LOGICAL="WREADY" PHYSICAL="S_AXI_wready"/>
+            <PORTMAP LOGICAL="WSTRB" PHYSICAL="S_AXI_wstrb"/>
+            <PORTMAP LOGICAL="WVALID" PHYSICAL="S_AXI_wvalid"/>
+          </PORTMAPS>
+        </BUSINTERFACE>
+      </BUSINTERFACES>
+    </MODULE>
     <MODULE COREREVISION="33" FULLNAME="/fifo_flush_gpio" HWVERSION="2.0" INSTANCE="fifo_flush_gpio" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="axi_gpio" VLNV="xilinx.com:ip:axi_gpio:2.0">
       <DOCUMENTS>
         <DOCUMENT SOURCE="http://www.xilinx.com/cgi-bin/docs/ipdoc?c=axi_gpio;v=v2_0;d=pg144-axi-gpio.pdf"/>
@@ -4102,7 +4321,7 @@
         <PARAMETER NAME="M63_HAS_REGSLICE" VALUE="0"/>
         <PARAMETER NAME="M63_ISSUANCE" VALUE="0"/>
         <PARAMETER NAME="M63_SECURE" VALUE="0"/>
-        <PARAMETER NAME="NUM_MI" VALUE="5"/>
+        <PARAMETER NAME="NUM_MI" VALUE="6"/>
         <PARAMETER NAME="NUM_SI" VALUE="1"/>
         <PARAMETER NAME="PCHK_MAX_RD_BURSTS" VALUE="2"/>
         <PARAMETER NAME="PCHK_MAX_WR_BURSTS" VALUE="2"/>
@@ -4706,6 +4925,111 @@
             <CONNECTION INSTANCE="axi_dma_0" PORT="s_axi_lite_wvalid"/>
           </CONNECTIONS>
         </PORT>
+        <PORT DIR="I" NAME="M05_ACLK" SIGIS="clk" SIGNAME="zynq_ultra_ps_e_0_pl_clk0">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="zynq_ultra_ps_e_0" PORT="pl_clk0"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="M05_ARESETN" SIGIS="rst" SIGNAME="rst_ps8_0_99M_peripheral_aresetn">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="rst_ps8_0_99M" PORT="peripheral_aresetn"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="15" NAME="M05_AXI_araddr" RIGHT="0" SIGIS="undef" SIGNAME="debug_bridge_0_S_AXI_araddr">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="debug_bridge_0" PORT="S_AXI_araddr"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="2" NAME="M05_AXI_arprot" RIGHT="0" SIGIS="undef" SIGNAME="debug_bridge_0_S_AXI_arprot">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="debug_bridge_0" PORT="S_AXI_arprot"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="M05_AXI_arready" SIGIS="undef" SIGNAME="debug_bridge_0_S_AXI_arready">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="debug_bridge_0" PORT="S_AXI_arready"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="M05_AXI_arvalid" SIGIS="undef" SIGNAME="debug_bridge_0_S_AXI_arvalid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="debug_bridge_0" PORT="S_AXI_arvalid"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="15" NAME="M05_AXI_awaddr" RIGHT="0" SIGIS="undef" SIGNAME="debug_bridge_0_S_AXI_awaddr">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="debug_bridge_0" PORT="S_AXI_awaddr"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="2" NAME="M05_AXI_awprot" RIGHT="0" SIGIS="undef" SIGNAME="debug_bridge_0_S_AXI_awprot">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="debug_bridge_0" PORT="S_AXI_awprot"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="M05_AXI_awready" SIGIS="undef" SIGNAME="debug_bridge_0_S_AXI_awready">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="debug_bridge_0" PORT="S_AXI_awready"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="M05_AXI_awvalid" SIGIS="undef" SIGNAME="debug_bridge_0_S_AXI_awvalid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="debug_bridge_0" PORT="S_AXI_awvalid"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="M05_AXI_bready" SIGIS="undef" SIGNAME="debug_bridge_0_S_AXI_bready">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="debug_bridge_0" PORT="S_AXI_bready"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="1" NAME="M05_AXI_bresp" RIGHT="0" SIGIS="undef" SIGNAME="debug_bridge_0_S_AXI_bresp">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="debug_bridge_0" PORT="S_AXI_bresp"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="M05_AXI_bvalid" SIGIS="undef" SIGNAME="debug_bridge_0_S_AXI_bvalid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="debug_bridge_0" PORT="S_AXI_bvalid"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="M05_AXI_rdata" RIGHT="0" SIGIS="undef" SIGNAME="debug_bridge_0_S_AXI_rdata">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="debug_bridge_0" PORT="S_AXI_rdata"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="M05_AXI_rready" SIGIS="undef" SIGNAME="debug_bridge_0_S_AXI_rready">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="debug_bridge_0" PORT="S_AXI_rready"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="1" NAME="M05_AXI_rresp" RIGHT="0" SIGIS="undef" SIGNAME="debug_bridge_0_S_AXI_rresp">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="debug_bridge_0" PORT="S_AXI_rresp"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="M05_AXI_rvalid" SIGIS="undef" SIGNAME="debug_bridge_0_S_AXI_rvalid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="debug_bridge_0" PORT="S_AXI_rvalid"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="M05_AXI_wdata" RIGHT="0" SIGIS="undef" SIGNAME="debug_bridge_0_S_AXI_wdata">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="debug_bridge_0" PORT="S_AXI_wdata"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="M05_AXI_wready" SIGIS="undef" SIGNAME="debug_bridge_0_S_AXI_wready">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="debug_bridge_0" PORT="S_AXI_wready"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="3" NAME="M05_AXI_wstrb" RIGHT="0" SIGIS="undef" SIGNAME="debug_bridge_0_S_AXI_wstrb">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="debug_bridge_0" PORT="S_AXI_wstrb"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="M05_AXI_wvalid" SIGIS="undef" SIGNAME="debug_bridge_0_S_AXI_wvalid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="debug_bridge_0" PORT="S_AXI_wvalid"/>
+          </CONNECTIONS>
+        </PORT>
         <PORT DIR="I" NAME="S00_ACLK" SIGIS="clk" SIGNAME="zynq_ultra_ps_e_0_pl_clk0">
           <CONNECTIONS>
             <CONNECTION INSTANCE="zynq_ultra_ps_e_0" PORT="pl_clk0"/>
@@ -5073,6 +5397,29 @@
             <PORTMAP LOGICAL="WVALID" PHYSICAL="M04_AXI_wvalid"/>
           </PORTMAPS>
         </BUSINTERFACE>
+        <BUSINTERFACE BUSNAME="ps8_0_axi_periph_M05_AXI" DATAWIDTH="32" NAME="M05_AXI" TYPE="MASTER" VLNV="xilinx.com:interface:aximm:1.0">
+          <PORTMAPS>
+            <PORTMAP LOGICAL="ARADDR" PHYSICAL="M05_AXI_araddr"/>
+            <PORTMAP LOGICAL="ARPROT" PHYSICAL="M05_AXI_arprot"/>
+            <PORTMAP LOGICAL="ARREADY" PHYSICAL="M05_AXI_arready"/>
+            <PORTMAP LOGICAL="ARVALID" PHYSICAL="M05_AXI_arvalid"/>
+            <PORTMAP LOGICAL="AWADDR" PHYSICAL="M05_AXI_awaddr"/>
+            <PORTMAP LOGICAL="AWPROT" PHYSICAL="M05_AXI_awprot"/>
+            <PORTMAP LOGICAL="AWREADY" PHYSICAL="M05_AXI_awready"/>
+            <PORTMAP LOGICAL="AWVALID" PHYSICAL="M05_AXI_awvalid"/>
+            <PORTMAP LOGICAL="BREADY" PHYSICAL="M05_AXI_bready"/>
+            <PORTMAP LOGICAL="BRESP" PHYSICAL="M05_AXI_bresp"/>
+            <PORTMAP LOGICAL="BVALID" PHYSICAL="M05_AXI_bvalid"/>
+            <PORTMAP LOGICAL="RDATA" PHYSICAL="M05_AXI_rdata"/>
+            <PORTMAP LOGICAL="RREADY" PHYSICAL="M05_AXI_rready"/>
+            <PORTMAP LOGICAL="RRESP" PHYSICAL="M05_AXI_rresp"/>
+            <PORTMAP LOGICAL="RVALID" PHYSICAL="M05_AXI_rvalid"/>
+            <PORTMAP LOGICAL="WDATA" PHYSICAL="M05_AXI_wdata"/>
+            <PORTMAP LOGICAL="WREADY" PHYSICAL="M05_AXI_wready"/>
+            <PORTMAP LOGICAL="WSTRB" PHYSICAL="M05_AXI_wstrb"/>
+            <PORTMAP LOGICAL="WVALID" PHYSICAL="M05_AXI_wvalid"/>
+          </PORTMAPS>
+        </BUSINTERFACE>
       </BUSINTERFACES>
     </MODULE>
     <MODULE COREREVISION="15" FULLNAME="/rst_ps8_0_99M" HWVERSION="5.0" INSTANCE="rst_ps8_0_99M" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="proc_sys_reset" VLNV="xilinx.com:ip:proc_sys_reset:5.0">
@@ -5124,6 +5471,8 @@
             <CONNECTION INSTANCE="ps8_0_axi_periph" PORT="M02_ARESETN"/>
             <CONNECTION INSTANCE="ps8_0_axi_periph" PORT="M03_ARESETN"/>
             <CONNECTION INSTANCE="ps8_0_axi_periph" PORT="M04_ARESETN"/>
+            <CONNECTION INSTANCE="ps8_0_axi_periph" PORT="M05_ARESETN"/>
+            <CONNECTION INSTANCE="debug_bridge_0" PORT="s_axi_aresetn"/>
             <CONNECTION INSTANCE="audio_pipeline_0" PORT="aresetn"/>
           </CONNECTIONS>
         </PORT>
@@ -12046,6 +12395,8 @@
             <CONNECTION INSTANCE="ps8_0_axi_periph" PORT="M04_ACLK"/>
             <CONNECTION INSTANCE="zynq_ultra_ps_e_0" PORT="maxihpm0_fpd_aclk"/>
             <CONNECTION INSTANCE="zynq_ultra_ps_e_0" PORT="saxihp0_fpd_aclk"/>
+            <CONNECTION INSTANCE="debug_bridge_0" PORT="s_axi_aclk"/>
+            <CONNECTION INSTANCE="ps8_0_axi_periph" PORT="M05_ACLK"/>
             <CONNECTION INSTANCE="audio_pipeline_0" PORT="aclk"/>
           </CONNECTIONS>
         </PORT>
@@ -12287,6 +12638,7 @@
         <MEMRANGE ADDRESSBLOCK="Mem0" BASENAME="C_S_AXI_BASEADDR" BASEVALUE="0xA0020000" HIGHNAME="C_S_AXI_HIGHADDR" HIGHVALUE="0xA0021FFF" INSTANCE="tri_bram_axi" IS_DATA="TRUE" IS_INSTRUCTION="TRUE" MASTERBUSINTERFACE="M_AXI_HPM0_FPD" MEMTYPE="MEMORY" SLAVEBUSINTERFACE="S_AXI"/>
         <MEMRANGE ADDRESSBLOCK="Reg" BASENAME="C_BASEADDR" BASEVALUE="0xA0030000" HIGHNAME="C_HIGHADDR" HIGHVALUE="0xA003FFFF" INSTANCE="axi_gpio_0" IS_DATA="TRUE" IS_INSTRUCTION="TRUE" MASTERBUSINTERFACE="M_AXI_HPM0_FPD" MEMTYPE="REGISTER" SLAVEBUSINTERFACE="S_AXI"/>
         <MEMRANGE ADDRESSBLOCK="Reg" BASENAME="C_BASEADDR" BASEVALUE="0xA0040000" HIGHNAME="C_HIGHADDR" HIGHVALUE="0xA004FFFF" INSTANCE="axi_dma_0" IS_DATA="TRUE" IS_INSTRUCTION="TRUE" MASTERBUSINTERFACE="M_AXI_HPM0_FPD" MEMTYPE="REGISTER" SLAVEBUSINTERFACE="S_AXI_LITE"/>
+        <MEMRANGE ADDRESSBLOCK="Reg0" BASENAME="C_BASEADDR" BASEVALUE="0xA0050000" HIGHNAME="C_HIGHADDR" HIGHVALUE="0xA005FFFF" INSTANCE="debug_bridge_0" IS_DATA="TRUE" IS_INSTRUCTION="TRUE" MASTERBUSINTERFACE="M_AXI_HPM0_FPD" MEMTYPE="REGISTER" SLAVEBUSINTERFACE="S_AXI"/>
       </MEMORYMAP>
       <PERIPHERALS>
         <PERIPHERAL INSTANCE="audio_dma"/>
@@ -12294,6 +12646,7 @@
         <PERIPHERAL INSTANCE="tri_bram_axi"/>
         <PERIPHERAL INSTANCE="axi_gpio_0"/>
         <PERIPHERAL INSTANCE="axi_dma_0"/>
+        <PERIPHERAL INSTANCE="debug_bridge_0"/>
       </PERIPHERALS>
     </MODULE>
   </MODULES>
