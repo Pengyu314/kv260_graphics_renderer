@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from pynq import Overlay
 
-from audio import Audio
+from .audio import Audio
 
 
 def capture_audio(audio, duration_ms, warmup_ms):
