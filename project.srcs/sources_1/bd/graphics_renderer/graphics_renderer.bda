@@ -318,6 +318,24 @@
             },
             "V10": {
                 "VT": "AC",
+                "BA": "0x00A0050000",
+                "HA": "0x00A005FFFF",
+                "BP": "C_BASEADDR",
+                "HP": "C_HIGHADDR",
+                "MA": "Data",
+                "MX": "/zynq_ultra_ps_e_0",
+                "MI": "M_AXI_HPM0_FPD",
+                "MS": "SEG_debug_bridge_0_Reg0",
+                "MV": "xilinx.com:ip:zynq_ultra_ps_e:3.5",
+                "SX": "/debug_bridge_0",
+                "SI": "S_AXI",
+                "SS": "Reg0",
+                "SV": "xilinx.com:ip:debug_bridge:3.0",
+                "TM": "both",
+                "TU": "register"
+            },
+            "V11": {
+                "VT": "AC",
                 "BA": "0xC0000000",
                 "HA": "0xDFFFFFFF",
                 "BP": "C_BASEADDR",
@@ -335,7 +353,7 @@
                 "TM": "both",
                 "TU": "memory"
             },
-            "V11": {
+            "V12": {
                 "VT": "AC",
                 "BA": "0xC0000000",
                 "HA": "0xDFFFFFFF",
@@ -354,7 +372,7 @@
                 "TM": "both",
                 "TU": "memory"
             },
-            "V12": {
+            "V13": {
                 "VT": "ACE",
                 "BA": "0xFF000000",
                 "HA": "0xFFFFFFFF",
@@ -373,7 +391,7 @@
                 "TM": "both",
                 "TU": "register"
             },
-            "V13": {
+            "V14": {
                 "VT": "ACE",
                 "BA": "0xFF000000",
                 "HA": "0xFFFFFFFF",
@@ -392,7 +410,7 @@
                 "TM": "both",
                 "TU": "register"
             },
-            "V14": {
+            "V15": {
                 "VT": "ACE",
                 "BA": "0x800000000",
                 "HA": "0xFFFFFFFFF",
@@ -411,7 +429,7 @@
                 "TM": "both",
                 "TU": "memory"
             },
-            "V15": {
+            "V16": {
                 "VT": "ACE",
                 "BA": "0x800000000",
                 "HA": "0xFFFFFFFFF",
@@ -502,6 +520,11 @@
             },
             {
                 "src": "V15",
+                "trg": "V2",
+                "EH": "2"
+            },
+            {
+                "src": "V16",
                 "trg": "V2",
                 "EH": "2"
             }

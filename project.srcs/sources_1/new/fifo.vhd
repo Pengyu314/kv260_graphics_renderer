@@ -4,53 +4,65 @@ use ieee.numeric_std.all;
 
 entity fifo is
     generic (
-        DATA_WIDTH: natural;
-        FIFO_DEPTH: natural
+        DATA_WIDTH : positive;
+        FIFO_DEPTH : positive
     );
     port (
-        clkw: in std_logic;
-        clkr: in std_logic;
-        resetn: in std_logic;
-        fifo_flush: in std_logic;
-        wr: in std_logic;
-        rd: in std_logic;
-        din: in std_logic_vector(DATA_WIDTH-1 downto 0);
-        empty: out std_logic;
-        full: out std_logic;
-        dout: out std_logic_vector(DATA_WIDTH-1 downto 0)
+        clkw : in std_logic;
+        clkr : in std_logic;
+        resetn : in std_logic;
+        fifo_flush : in std_logic;
+        wr : in std_logic;
+        rd : in std_logic;
+        din : in std_logic_vector(DATA_WIDTH - 1 downto 0);
+        empty : out std_logic;
+        full : out std_logic;
+        dout : out std_logic_vector(DATA_WIDTH - 1 downto 0)
     );
 end fifo;
 
 architecture arch of fifo is
-    type fifo_t is array (0 to 2**FIFO_DEPTH-1) of std_logic_vector(DATA_WIDTH-1 downto 0);
-    signal mem: fifo_t;
-    
-    signal reset_fifo: std_logic;
-    signal int_rdp: unsigned(FIFO_DEPTH-1 downto 0);
-    signal int_wrp: unsigned(FIFO_DEPTH-1 downto 0);
+    constant FIFO_SIZE : positive := 2 ** FIFO_DEPTH;
+    type fifo_t is array (0 to FIFO_SIZE - 1) of
+        std_logic_vector(DATA_WIDTH - 1 downto 0);
+    signal mem : fifo_t;
+
+    signal reset_fifo : std_logic;
+    signal rdp : unsigned(FIFO_DEPTH - 1 downto 0) := (others => '0');
+    signal wrp : unsigned(FIFO_DEPTH - 1 downto 0) := (others => '0');
+    signal sig_full : std_logic;
+    signal sig_empty : std_logic;
 begin
-    -- The write and read interfaces of the FIFO. Note that the asynchronicity of the reset signal
-    -- is actually important, because it forces TVALID to 0 immediately when reset is asserted.
-    
-    reset_fifo <= not(resetn) or fifo_flush;
-    process (clkw, reset_fifo) begin
+    reset_fifo <= not resetn or fifo_flush;
+
+    process (clkw, reset_fifo)
+    begin
         if reset_fifo = '1' then
-            int_wrp <= (others => '0');
-        elsif rising_edge(clkw) and wr = '1' then
-            mem(to_integer(int_wrp)) <= din;
-            int_wrp <= int_wrp + 1;
+            wrp <= (others => '0');
+        elsif rising_edge(clkw) then
+            if wr = '1' and sig_full = '0' then
+                mem(to_integer(wrp)) <= din;
+                wrp <= wrp + 1;
+            end if;
         end if;
     end process;
-    
-    process (clkr, reset_fifo) begin
+
+    process (clkr, reset_fifo)
+    begin
         if reset_fifo = '1' then
-            int_rdp <= (others => '0');
-        elsif rising_edge(clkr) and rd = '1' then
-            int_rdp <= int_rdp + 1;
+            rdp <= (others => '0');
+        elsif rising_edge(clkr) then
+            if rd = '1' and sig_empty = '0' then
+                rdp <= rdp + 1;
+            end if;
         end if;
     end process;
-    
-    dout <= mem(to_integer(int_rdp));
-    empty <= '1' when int_wrp = int_rdp else '0';
-    full <= '1' when to_integer(int_wrp - int_rdp) = 31 else '0'; 
+
+    sig_empty <= '1' when reset_fifo = '1' or wrp = rdp else '0';
+    sig_full <= '0' when reset_fifo = '1' else
+                '1' when to_integer(wrp - rdp) = FIFO_SIZE - 1 else '0';
+
+    empty <= sig_empty;
+    full <= sig_full;
+    dout <= (others => '0') when reset_fifo = '1' else mem(to_integer(rdp));
 end arch;

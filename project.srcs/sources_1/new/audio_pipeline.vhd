@@ -3,8 +3,8 @@ use ieee.std_logic_1164.all;
 
 entity audio_pipeline is
     generic(
-        PACKET_SIZE: integer := 100; -- Aligned with size of buffer passed to pynq.allocate.
-        BCLK_DIV_MAX: integer := 96;
+        PACKET_SIZE: integer := 512; -- Aligned with size of buffer passed to pynq.allocate.
+        BCLK_DIV_MAX: integer := 24; -- BCLK = 150 MHz / (24 * 2) = 3.125Mhz
         DATA_WIDTH: integer := 32;
         FIFO_DEPTH: integer := 12
     );
