@@ -1,10 +1,10 @@
 import numpy as np
+from time import perf_counter
 
 from .pl_screen import PLScreen
 from .c_screen import CScreen
 
 class Scene:
-    DURATION = 240
     NUM_TRI = 1020
     TRI_R = 14
 
@@ -16,7 +16,8 @@ class Scene:
         [np.sin(THETA), np.cos(THETA)]
     ], dtype=np.float32)
 
-    def __init__(self, ol, raster):
+    def __init__(self, ol, no_frames, raster):
+        self.no_frames = no_frames
         if raster == "c":
             self.screen = CScreen()
         elif raster == "f":
@@ -26,11 +27,12 @@ class Scene:
             (Scene.NUM_TRI, 2, 3),
             dtype=np.float32
         )
+        self.frame_times = np.zeros(self.no_frames)
 
     def play(self):
         i = 0
 
-        while i < Scene.DURATION:
+        while i < self.no_frames:
             if i % Scene.SPR == 0:
                 ang = 2 * np.pi / 3
 
@@ -41,10 +43,19 @@ class Scene:
             else:
                 np.matmul(Scene.ROTATION_MAP, self.triangles, out=self.triangles)
 
-            self.render_frame()
+            self.render_frame(i)
             i += 1
 
-    def render_frame(self):
+    def render_frame(self, i):
+        start = perf_counter()
         self.screen.rasterize(self.triangles)
+        self.frame_times[i] = perf_counter() - start
         self.screen.show()
+    
+    def report_benchmark(self):
+        print("Rasterizer performance (per frame latency):")
+        point = " " * 4 + "- "
+        print(f"{point}Median: {np.median(self.frame_times)} s.")
+        print(f"{point}Standard deviation: {np.std(self.frame_times)} s.")
+        print(f"{point}99th percentile: {np.percentile(self.frame_times, 99)} s.")
 
