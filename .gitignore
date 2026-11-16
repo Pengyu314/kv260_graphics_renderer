@@ -9,3 +9,7 @@
 *.jou
 Thumbs.db
 
+*.wdb
+*.pb
+*.txt
+.vscode/

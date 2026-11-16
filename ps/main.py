@@ -1,8 +1,8 @@
 from pynq import Overlay
 import sys
 
-from .audio import Audio
-from .scene import Scene
+from audio import Audio
+from scene import Scene
 
 if not (len(sys.argv) == 2 or (len(sys.argv) == 3 and sys.argv[2] == "-f")):
     sys.exit("Usage: python -m ps.main <no_frames> [-f]")
