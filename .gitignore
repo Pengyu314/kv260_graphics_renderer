@@ -5,5 +5,7 @@
 /project.runs/
 /project.sim/
 *.wcfg
+*.log
+*.jou
 Thumbs.db
 
