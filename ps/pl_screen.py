@@ -19,7 +19,7 @@ class PLScreen(Screen):
     def rasterize(self, triangles):
         super().rasterize(triangles)
         # write triangle coordinates into BRAM
-        self.bram_ctrl.mmio.array[:Scene.NUM_TRI] = self.triangles
+        self.bram_ctrl.mmio.array[:len(self.triangles)] = self.triangles
 
         # start graphics DMA
         self.frame.flush()
