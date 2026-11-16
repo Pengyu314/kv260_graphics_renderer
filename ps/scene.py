@@ -20,7 +20,7 @@ class Scene:
         if raster == "c":
             self.screen = CScreen()
         elif raster == "f":
-            self.screen = PLScreen()
+            self.screen = PLScreen(ol)
         
         self.triangles = np.zeros(
             (Scene.NUM_TRI, 2, 3),
