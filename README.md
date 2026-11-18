@@ -1,6 +1,6 @@
 # Hardware Accelerated Triangle Rasteriser
 
-## Project Overview 
+## 1. Project Overview 
 
 
 ### Purpose
@@ -12,7 +12,7 @@
 ### System Architecture
 
 
-## Project Structure
+## 2. Project Structure
 
 
 ### File Hierarchy
@@ -21,7 +21,7 @@
 ### Important Files
 
 
-## Requirements and Dependencies
+## 3. Requirements and Dependencies
 
 
 ### Hardware
@@ -33,7 +33,7 @@
 ### Python Libraries
 
 
-## Building and Running the Project
+## 4. Building and Running the Project
 
 
 ### Hardware Setup
@@ -49,3 +49,5 @@
 
 
 ### Expected Behaivour
+
+## 5. Special Considerations
