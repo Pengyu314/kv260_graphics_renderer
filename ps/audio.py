@@ -54,8 +54,8 @@ class Audio:
     
     # Clear the FIFO of stale samples.
     def clear_fifo(self):
-        self.fifo_flush.write(DATA_REG_OFFSET, 0x1)
-        self.fifo_flush.write(DATA_REG_OFFSET, 0x0)
+        self.fifo_flush.write(DATA_OFFSET, 0x1)
+        self.fifo_flush.write(DATA_OFFSET, 0x0)
         self.history = None
     
     def has_clap(self):
