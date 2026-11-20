@@ -2,6 +2,7 @@ import ctypes
 from pathlib import Path
 import numpy as np
 from numpy.ctypeslib import load_library, ndpointer
+from time import perf_counter
 
 from .screen import Screen
 
@@ -17,8 +18,13 @@ class CScreen(Screen):
             ctypes.c_int, ctypes.c_int
         ]
     
-    def rasterize(self, triangles):
+    def rasterize(self, triangles, frame_times, i):
         super().rasterize(triangles)
+        
+        start = perf_counter()
+        
         h, w = self.frame.shape
         self.craster(self.triangles, self.frame, w, h)
+        
+        frame_times[i] = perf_counter() - start
 

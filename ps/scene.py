@@ -1,5 +1,4 @@
 import numpy as np
-from time import perf_counter
 
 from .pl_screen import PLScreen
 from .c_screen import CScreen
@@ -34,8 +33,7 @@ class Scene:
     def play(self):
         i = 0
 
-        while i < self.no_frames:
-            start = perf_counter()
+        while i < self.no_frames: 
             # If we have done a full revolution, reset triangle coordinates.
             # This prevents floating-point drift over time.
             if i % Scene.SPR == 0:
@@ -47,13 +45,12 @@ class Scene:
                 ]) * Scene.TRI_R
             else:
                 np.matmul(Scene.ROTATION_MAP, self.triangles, out=self.triangles)
-
-            self.render_frame()
-            self.frame_times[i] = perf_counter() - start
+            
+            self.render_frame(i)
             i += 1
 
-    def render_frame(self):
-        self.screen.rasterize(self.triangles)
+    def render_frame(self, i):
+        self.screen.rasterize(self.triangles, self.frame_times, i)
         self.screen.show()
     
     def report_benchmark(self):

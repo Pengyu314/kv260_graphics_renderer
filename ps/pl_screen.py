@@ -1,4 +1,5 @@
 import numpy as np
+from time import perf_counter
 
 from .screen import Screen
 from constants import DATA_OFFSET, TRISTATE_OFFSET
@@ -16,8 +17,11 @@ class PLScreen(Screen):
         self.gpio.write(TRISTATE_OFFSET, direction & ~1)
         self.gpio.write(DATA_OFFSET, 0)
          
-    def rasterize(self, triangles):
+    def rasterize(self, triangles, frame_times, i):
         super().rasterize(triangles)
+        
+        start = perf_counter()
+        
         # Write triangle coordinates into BRAM.
         self.bram_ctrl.mmio.array[:len(self.triangles)] = self.triangles
 
@@ -36,4 +40,6 @@ class PLScreen(Screen):
         self.dma.wait()
         
         self.frame.invalidate()
- 
+        
+        frame_times[i] = perf_counter() - start
+
