@@ -1,3 +1,4 @@
 # PS-wide constants
-DATA_REG_OFFSET = 0x0
+DATA_OFFSET = 0x0
+TRISTATE_OFFSET = 0x4
 

@@ -7,8 +7,7 @@
       "name": "graphics_renderer",
       "rev_ctrl_bd_flag": "RevCtrlBdOff",
       "synth_flow_mode": "Hierarchical",
-      "tool_version": "2024.1",
-      "validated": "true"
+      "tool_version": "2024.1"
     },
     "design_tree": {
       "zynq_ultra_ps_e_0": "",
@@ -4785,14 +4784,6 @@
               "HAS_TLAST": {
                 "value": "1",
                 "value_src": "constant"
-              },
-              "FREQ_HZ": {
-                "value": "166664993",
-                "value_src": "user_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "graphics_renderer_zynq_ultra_ps_e_0_1_pl_clk0",
-                "value_src": "default_prop"
               }
             },
             "port_maps": {
@@ -4833,14 +4824,6 @@
               "ASSOCIATED_RESET": {
                 "value": "rstn",
                 "value_src": "constant"
-              },
-              "FREQ_HZ": {
-                "value": "166664993",
-                "value_src": "user_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "graphics_renderer_zynq_ultra_ps_e_0_1_pl_clk0",
-                "value_src": "default_prop"
               }
             }
           },
@@ -5213,7 +5196,6 @@
           "axi_gpio_0/s_axi_aresetn",
           "axis_dwidth_converter_0/aresetn",
           "axi_dma_0/axi_resetn",
-          "tri_raster_0/rstn",
           "debug_bridge_0/s_axi_aresetn",
           "tri_bram_axi/s_axi_aresetn",
           "audio_dma/axi_resetn",
@@ -5227,7 +5209,8 @@
           "ps8_0_axi_periph/M03_ARESETN",
           "ps8_0_axi_periph/M04_ARESETN",
           "ps8_0_axi_periph/M05_ARESETN",
-          "audio_pipeline_0/aresetn"
+          "audio_pipeline_0/aresetn",
+          "tri_raster_0/rstn"
         ]
       },
       "tri_bram_mem_doutb": {
@@ -5282,7 +5265,6 @@
           "axis_dwidth_converter_0/aclk",
           "axi_dma_0/m_axi_s2mm_aclk",
           "axi_dma_0/s_axi_lite_aclk",
-          "tri_raster_0/clk",
           "debug_bridge_0/s_axi_aclk",
           "tri_bram_axi/s_axi_aclk",
           "audio_dma/s_axi_lite_aclk",
@@ -5299,7 +5281,8 @@
           "ps8_0_axi_periph/M05_ACLK",
           "zynq_ultra_ps_e_0/maxihpm0_fpd_aclk",
           "zynq_ultra_ps_e_0/saxihp0_fpd_aclk",
-          "audio_pipeline_0/aclk"
+          "audio_pipeline_0/aclk",
+          "tri_raster_0/clk"
         ]
       },
       "zynq_ultra_ps_e_0_pl_resetn0": {

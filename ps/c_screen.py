@@ -6,6 +6,8 @@ from numpy.ctypeslib import load_library, ndpointer
 from .screen import Screen
 
 class CScreen(Screen):
+    """ Communicates with the C rasterizer. """
+    
     def __init__(self):
         super().__init__()
         self.craster = load_library("libraster", Path(__file__).parent).raster

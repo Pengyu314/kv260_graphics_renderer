@@ -10,7 +10,7 @@ ol = Overlay("ps/graphics_renderer.bit")
 scene = Scene(ol, int(sys.argv[1]), "c" if len(sys.argv) == 2 else "f")
 
 while True:
-    input("Enter any key to run the benchmark...")
+    input("Press ENTER to run the benchmark...")
     scene.play()
     scene.report_benchmark()
 

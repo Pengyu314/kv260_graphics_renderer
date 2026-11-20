@@ -4,10 +4,13 @@ import numpy as np
 from .constants import DATA_REG_OFFSET
 
 class Audio:
+    """ Applies mean-square and FFT filtering to audio samples to detect
+    a clap."""
+    
     UNUSED_WIDTH = 14
     FULL_SCALE = (1 << 17) - 1
     PL_CLOCK_HZ = 150_000_000
-    # Keep this aligned with audio_pipeline.BCLK_DIV_MAX in the bitstream.
+    # Keep this aligned with audio_pipeline. BCLK_DIV_MAX in the PL.
     BCLK_DIV_MAX = 24
     BCLK_TOGGLE_DIVISOR = 2
     LRCL_TOGGLE_DIVISOR = 32

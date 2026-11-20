@@ -5,6 +5,8 @@ from .pl_screen import PLScreen
 from .c_screen import CScreen
 
 class Scene:
+    """ Maintains the coordinates of the triangles as they rotate. """
+    
     NUM_TRI = 1020
     TRI_R = 14
 
@@ -33,6 +35,8 @@ class Scene:
         i = 0
 
         while i < self.no_frames:
+            # If we have done a full revolution, reset triangle coordinates.
+            # This prevents floating-point drift over time.
             if i % Scene.SPR == 0:
                 ang = 2 * np.pi / 3
 
