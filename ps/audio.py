@@ -1,7 +1,7 @@
 from pynq import allocate
 import numpy as np
 
-from .constants import DATA_REG_OFFSET
+from .constants import DATA_OFFSET
 
 class Audio:
     """ Applies mean-square and FFT filtering to audio samples to detect

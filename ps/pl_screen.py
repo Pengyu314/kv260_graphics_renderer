@@ -2,7 +2,7 @@ import numpy as np
 from time import perf_counter
 
 from .screen import Screen
-from constants import DATA_OFFSET, TRISTATE_OFFSET
+from .constants import DATA_OFFSET, TRISTATE_OFFSET
 
 class PLScreen(Screen):
     """ Communicates with PL rasterizer. """
