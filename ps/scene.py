@@ -35,6 +35,7 @@ class Scene:
         i = 0
 
         while i < self.no_frames:
+            start = perf_counter()
             # If we have done a full revolution, reset triangle coordinates.
             # This prevents floating-point drift over time.
             if i % Scene.SPR == 0:
@@ -47,13 +48,12 @@ class Scene:
             else:
                 np.matmul(Scene.ROTATION_MAP, self.triangles, out=self.triangles)
 
-            self.render_frame(i)
+            self.render_frame()
+            self.frame_times[i] = perf_counter() - start
             i += 1
 
-    def render_frame(self, i):
-        start = perf_counter()
+    def render_frame(self):
         self.screen.rasterize(self.triangles)
-        self.frame_times[i] = perf_counter() - start
         self.screen.show()
     
     def report_benchmark(self):
