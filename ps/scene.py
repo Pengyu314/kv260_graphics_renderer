@@ -1,10 +1,11 @@
 import numpy as np
-from time import perf_counter
 
 from .pl_screen import PLScreen
 from .c_screen import CScreen
 
 class Scene:
+    """ Maintains the coordinates of the triangles as they rotate. """
+    
     NUM_TRI = 1020
     TRI_R = 14
 
@@ -32,7 +33,9 @@ class Scene:
     def play(self):
         i = 0
 
-        while i < self.no_frames:
+        while i < self.no_frames: 
+            # If we have done a full revolution, reset triangle coordinates.
+            # This prevents floating-point drift over time.
             if i % Scene.SPR == 0:
                 ang = 2 * np.pi / 3
 
@@ -42,14 +45,12 @@ class Scene:
                 ]) * Scene.TRI_R
             else:
                 np.matmul(Scene.ROTATION_MAP, self.triangles, out=self.triangles)
-
+            
             self.render_frame(i)
             i += 1
 
     def render_frame(self, i):
-        start = perf_counter()
-        self.screen.rasterize(self.triangles)
-        self.frame_times[i] = perf_counter() - start
+        self.screen.rasterize(self.triangles, self.frame_times, i)
         self.screen.show()
     
     def report_benchmark(self):

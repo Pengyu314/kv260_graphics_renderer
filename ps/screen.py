@@ -3,6 +3,10 @@ from pynq import allocate
 from pynq.lib.video import DisplayPort, PIXEL_RGB
 
 class Screen:
+    """ A base class for packing triangle coordinates in preparation for
+    rasterization, and sending a rasterized frame to Pynq's DisplayPort driver.
+    The actual rasterization happens in the subclasses. """
+    
     W = 1920
     H = 544
     CELL_W = 32
@@ -26,6 +30,7 @@ class Screen:
         self.dp.configure(self.mode, PIXEL_RGB)
     
     def rasterize(self, triangles):
+        """ Doesn't actually rasterize, just packs coordinates. """
         hw = Screen.CELL_W / 2
 
         _triangles = triangles + [[hw, hw, hw], [-hw, -hw, -hw]]
@@ -38,7 +43,7 @@ class Screen:
         )
     
     def show(self):
-        # convert RGB565 to 8bit (pinq display port driver extects RGB888)
+        # Format frame for the Pynq DisplayPort driver.
         r = (
             ((self.frame >> 11) & 31).astype(np.uint16)
             * 255 // 31
@@ -53,16 +58,14 @@ class Screen:
             (self.frame & 31).astype(np.uint16)
             * 255 // 31
         ).astype(np.uint8)
-
-        # swap red and blue (needed for display port)
+        
         bgr = np.stack([b, g, r], axis=-1)
-
-        # get new framebuffer for display port
+        
         outframe = self.dp.newframe()
 
         outframe[:] = 0
 
-        # place image in centre of screen
+        # Place image in centre of screen.
         y = (self.mode.height - Screen.H) // 2
 
         outframe[

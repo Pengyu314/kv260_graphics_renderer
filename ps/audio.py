@@ -1,13 +1,16 @@
 from pynq import allocate
 import numpy as np
 
-from .constants import DATA_REG_OFFSET
+from .constants import DATA_OFFSET
 
 class Audio:
+    """ Applies mean-square and FFT filtering to audio samples to detect
+    a clap."""
+    
     UNUSED_WIDTH = 14
     FULL_SCALE = (1 << 17) - 1
     PL_CLOCK_HZ = 150_000_000
-    # Keep this aligned with audio_pipeline.BCLK_DIV_MAX in the bitstream.
+    # Keep this aligned with audio_pipeline. BCLK_DIV_MAX in the PL.
     BCLK_DIV_MAX = 24
     BCLK_TOGGLE_DIVISOR = 2
     LRCL_TOGGLE_DIVISOR = 32
@@ -51,8 +54,8 @@ class Audio:
     
     # Clear the FIFO of stale samples.
     def clear_fifo(self):
-        self.fifo_flush.write(DATA_REG_OFFSET, 0x1)
-        self.fifo_flush.write(DATA_REG_OFFSET, 0x0)
+        self.fifo_flush.write(DATA_OFFSET, 0x1)
+        self.fifo_flush.write(DATA_OFFSET, 0x0)
         self.history = None
     
     def has_clap(self):

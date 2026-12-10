@@ -57,9 +57,8 @@ architecture Behavioral of tri_raster is
     
     signal is_inside : std_logic;
 
-    -- This is the new tri_inside, it does the same thing just uses the matrix multiplication to workout if its inside the edges or not
-    -- Does so by working out which side of each edge a point is on, if its on the same side for all edges its inside
-    -- made with the help of AI because idk how to do CCW matrix calculations
+    -- This is the new tri_inside, it does the same thing just uses the matrix multiplication to work out if its inside
+    -- the edges or not. Made with the help of AI because IDK how to do CCW matrix calculations.
     function edge(
         ax, ay, bx, by, px, py : unsigned(4 downto 0)
     ) return signed is
@@ -82,17 +81,17 @@ begin
     m_axis_tlast  <= s2_last;
     m_axis_tuser  <= s2_first;
     
-    -- it's inside if all the point is on the same side of all the edges
+    -- It's inside the triangle if the point is on the same side of all the edges.
     is_inside <= '1' when
         (s1_e0 >= 0 and s1_e1 >= 0 and s1_e2 >= 0) or
         (s1_e0 <= 0 and s1_e1 <= 0 and s1_e2 <= 0)
         else '0';
     
-    -- flag to decide whether the rasteriser can start the next pixel or not - hold 0 when s2_valid is 1 and m_axis_tready is 0.
+    -- Flag to decide whether the rasterizer can start the next pixel or not - hold 0 when s2_valid is 1 and
+    -- m_axis_tready is 0.
     advance <= '1' when (s2_valid = '0' or m_axis_tready = '1') else '0';
 
-    -- Determine the next triangle address.
-    -- Formula: index = cell row * 60 + cell column
+    -- Determine the next triangle address. Formula: index = cell row * 60 + cell column.
     process(col, row)
         variable next_row : integer;
         variable next_col : integer;
@@ -113,9 +112,9 @@ begin
     
     -- Read the next triangle at the beginning of each cell.
     prefetch_request <= '1' when
-        state = RUN and advance = '1' and col(4 downto 0) = "00000" -- checks if col is multiple of 32 (i.e on the next cell)
+        state = RUN and advance = '1' and col(4 downto 0) = "00000" -- Checks if col is multiple of 32 (i.e on the next cell)
         and not (to_integer(row) = SCREEN_H - 1
-                 and to_integer(col) >= SCREEN_W - 32) -- make sure its acutally in the screen
+                 and to_integer(col) >= SCREEN_W - 32) -- Make sure it's acutally in the screen.
         else '0';
 
     -- BRAM uses byte addresses for 32-bit words.
@@ -151,12 +150,12 @@ begin
                 s2_first      <= '0';
 
             else
-                -- get next triangle for future use
+                -- Get next triangle for future use.
                 if read_pending = '1' then
                     next_tri <= bram_dout;
                 end if;
 
-                -- update read_pending for next iteration
+                -- Update read_pending for next iteration.
                 read_pending <= prefetch_request;
 
                 if advance = '1' then
@@ -177,7 +176,7 @@ begin
 
                     case state is
                         when IDLE =>
-                            if frame_start = '1' then -- just reset everyting to starting point
+                            if frame_start = '1' then -- Just reset everyting to starting point.
                                 col          <= (others => '0');
                                 row          <= (others => '0');
                                 current_tri  <= (others => '0');
@@ -199,7 +198,7 @@ begin
                             x2 := unsigned(current_tri(9 downto 5));
                             y2 := unsigned(current_tri(4 downto 0));
 
-                            px := col(4 downto 0); -- specifically the position relative to the cell
+                            px := col(4 downto 0); -- Specifically the position relative to the cell.
                             py := row(4 downto 0);
 
                             -- Pipeline stage 1: calculate all three edges.
@@ -226,7 +225,7 @@ begin
                                 current_tri <= next_tri;
                             end if;
 
-                            -- go to next pixel
+                            -- Go to next pixel.
                             if to_integer(col) = SCREEN_W - 1 then
                                 col <= (others => '0');
 
