@@ -13,16 +13,16 @@ void raster(uint32_t *triangles, uint16_t *frame, int width, int height) {
     
     for (int row = 0; row < m; row++) {
         for (int col = 0; col < n; col++) {
-        /* Consider a 32 x 32 cell. */
-        
-        uint32_t triangle = triangles[row * n + col];
-        /* Unpack vertex coordinates */
-	    uint32_t x0 = triangle << 2 >> 27;
-        uint32_t y0 = triangle << 7 >> 27;
-        uint32_t x1 = triangle << 12 >> 27;
-        uint32_t y1 = triangle << 17 >> 27;
-        uint32_t x2 = triangle << 22 >> 27;
-        uint32_t y2 = triangle << 27 >> 27;
+            /* Consider a 32 x 32 cell. */
+            
+            uint32_t triangle = triangles[row * n + col];
+            /* Unpack vertex coordinates */
+            uint32_t x0 = triangle << 2 >> 27;
+            uint32_t y0 = triangle << 7 >> 27;
+            uint32_t x1 = triangle << 12 >> 27;
+            uint32_t y1 = triangle << 17 >> 27;
+            uint32_t x2 = triangle << 22 >> 27;
+            uint32_t y2 = triangle << 27 >> 27;
             
             for (int py = 0; py < CELL_W; py++) {
                 for (int px = 0; px < CELL_W; px++) {
